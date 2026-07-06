@@ -1,0 +1,16 @@
+---
+- name: Deploy application code
+  hosts: app_servers
+  become: true
+  tasks:
+    # Real deployments would pull a build artifact from the S3 bucket
+    # (module.storage.bucket_name) or a CI pipeline instead of templating
+    # a static file. This stands in for that step to keep the project
+    # runnable without a separate app repo.
+    - name: Render app entrypoint
+      template:
+        src: ../templates/index.html.j2
+        dest: "{{ app_dir }}/index.html"
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: "0644"

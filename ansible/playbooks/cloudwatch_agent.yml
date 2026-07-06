@@ -1,0 +1,32 @@
+---
+- name: Install and configure CloudWatch agent (for disk-usage alarms)
+  hosts: app_servers
+  become: true
+  tasks:
+    - name: Download CloudWatch agent RPM
+      get_url:
+        url: "https://amazoncloudwatch-agent-{{ aws_region }}.s3.{{ aws_region }}.amazonaws.com/amazon_linux/amd64/latest/amazon-cloudwatch-agent.rpm"
+        dest: /tmp/amazon-cloudwatch-agent.rpm
+        mode: "0644"
+
+    - name: Install CloudWatch agent
+      dnf:
+        name: /tmp/amazon-cloudwatch-agent.rpm
+        state: present
+        disable_gpg_check: true
+
+    - name: Deploy agent config (disk + memory metrics)
+      template:
+        src: ../templates/cwagent-config.json.j2
+        dest: /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+        owner: root
+        group: root
+        mode: "0644"
+      register: cwagent_config
+
+    - name: Fetch and apply agent config, enable on boot
+      command: >
+        /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl
+        -a fetch-config -m ec2 -s
+        -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+      when: cwagent_config.changed

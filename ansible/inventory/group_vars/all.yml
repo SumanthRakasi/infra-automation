@@ -1,0 +1,7 @@
+---
+aws_region: us-east-1
+
+app_user: appuser
+app_dir: /var/www/app
+
+nginx_server_name: _

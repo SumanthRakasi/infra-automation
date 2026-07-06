@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>infra-automation</title>
+</head>
+<body>
+  <h1>Deployed via Ansible</h1>
+  <p>Host: {{ inventory_hostname }}</p>
+  <p>Deployed at: {{ ansible_date_time.iso8601 }}</p>
+</body>
+</html>

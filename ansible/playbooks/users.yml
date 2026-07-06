@@ -1,0 +1,20 @@
+---
+- name: Manage application user
+  hosts: app_servers
+  become: true
+  tasks:
+    - name: Create dedicated app user (no login shell, no password)
+      user:
+        name: "{{ app_user }}"
+        shell: /sbin/nologin
+        system: true
+        create_home: false
+        state: present
+
+    - name: Ensure app directory is owned by the app user
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: "0755"

@@ -1,0 +1,24 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+crash.log
+crash.*.log
+# Note: .terraform.lock.hcl is intentionally NOT ignored — commit it
+# so everyone resolves the same provider versions.
+
+# SSH keys
+*.pem
+infra-automation
+infra-automation.pub
+
+# Ansible
+ansible/inventory/hosts.ini
+*.retry
+
+# OS
+.DS_Store
+Thumbs.db
